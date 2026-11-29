@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Single Clash</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="ambient-shapes" aria-hidden="true">
+    <span class="shape-circle"></span>
+    <span class="shape-ring"></span>
+    <span class="shape-square"></span>
+    <span class="shape-diamond"></span>
+    <span class="shape-dot"></span>
+    <span class="shape-accent"></span>
+    <span class="shape-tri"></span>
+    <span class="shape-ring-sm"></span>
+    <span class="shape-diamond-lg"></span>
+    <span class="shape-dot-em"></span>
+    <span class="shape-square-sm"></span>
+    <span class="shape-cross-h"></span>
+    <span class="shape-cross-v"></span>
+    <span class="shape-pill"></span>
+  </div>
+  <header class="top-header">
+    <div class="brand-block">
+      <h1>Single Clash</h1>
+      <span id="user-badge" class="user-badge"></span>
+    </div>
+    <button id="end-game-button" class="secondary-button" type="button" hidden>End Game</button>
+  </header>
+
+  <main class="app-shell">
+    <section id="lobby-view" class="card lobby-card">
+      <div class="lobby-heading">
+        <p class="eyebrow">Rock. Paper. Scissors.</p>
+        <h2>Choose a game mode</h2>
+      </div>
+      <button id="create-button" class="primary-button" type="button">Create New Game</button>
+      <div class="join-row">
+        <label class="sr-only" for="room-input">Room ID</label>
+        <input id="room-input" type="text" maxlength="6" placeholder="Room ID" autocomplete="off">
+        <button id="join-button" class="secondary-button" type="button">Join Game</button>
+      </div>
+      <p id="lobby-error" class="error-message" role="alert"></p>
+      <button id="random-button" class="random-button" type="button">Play with Random User</button>
+    </section>
+
+    <section id="waiting-view" class="card waiting-card" hidden>
+      <p class="eyebrow">Game created</p>
+      <p class="waiting-label">Room ID</p>
+      <div class="room-id-row">
+        <strong id="waiting-room-id" class="room-id"></strong>
+        <button id="copy-room-button" class="secondary-button" type="button">Copy ID</button>
+      </div>
+      <p class="waiting-status"><span class="pulse-dot"></span>Waiting for opponent to join...</p>
+    </section>
+
+    <section id="game-view" class="game-view" hidden>
+      <div class="arena-header card">
+        <div>
+          <p class="eyebrow">Match</p>
+          <h2 id="round-counter">Round 1 / 5</h2>
+        </div>
+        <div class="opponent-block">
+          <span id="opponent-id"></span>
+          <span id="opponent-status" class="status-badge"><span></span> Online</span>
+        </div>
+        <div class="scoreboard">
+          <div><span>You</span><strong id="my-score">0</strong></div>
+          <div class="score-divider">—</div>
+          <div><span>Opponent</span><strong id="opponent-score">0</strong></div>
+        </div>
+      </div>
+
+      <div id="selection-stage" class="arena-card card">
+        <p id="status-prompt" class="status-prompt">Choose your move</p>
+        <div id="move-grid" class="move-grid">
+          <button class="move-card" type="button" data-move="rock">
+            <span id="rock-icon" class="move-icon"></span>
+            <span>Rock</span>
+          </button>
+          <button class="move-card" type="button" data-move="paper">
+            <span id="paper-icon" class="move-icon"></span>
+            <span>Paper</span>
+          </button>
+          <button class="move-card" type="button" data-move="scissors">
+            <span id="scissors-icon" class="move-icon"></span>
+            <span>Scissors</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="reveal-stage" class="reveal-card card" hidden>
+        <p id="reveal-round" class="eyebrow"></p>
+        <div class="reveal-moves">
+          <div>
+            <span>You</span>
+            <div id="my-reveal-icon" class="reveal-icon"></div>
+          </div>
+          <div class="versus">VS</div>
+          <div>
+            <span>Opponent</span>
+            <div id="opponent-reveal-icon" class="reveal-icon"></div>
+          </div>
+        </div>
+        <h2 id="reveal-result"></h2>
+      </div>
+    </section>
+
+    <section id="summary-view" class="card summary-card" hidden>
+      <p class="eyebrow">Match complete</p>
+      <h2 id="summary-banner"></h2>
+      <div class="final-score">
+        <div><span>You</span><strong id="final-my-score">0</strong></div>
+        <div>—</div>
+        <div><span>Opponent</span><strong id="final-opponent-score">0</strong></div>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
