@@ -409,13 +409,18 @@ button {
 
 .lobby-card {
   width: min(440px, 100%);
-  padding: 32px;
+  padding: 36px 32px 32px;   /* extra top gap so eyebrow breathes from the border */
   display: grid;
   gap: 16px;
 }
 
 .lobby-heading {
   margin-bottom: 4px;
+}
+
+/* Ensure the eyebrow label never hugs the card's top border */
+.lobby-heading .eyebrow {
+  margin-top: 2px;
 }
 
 .lobby-heading h2,
@@ -635,9 +640,19 @@ button {
 .arena-card,
 .reveal-card {
   min-height: 330px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   padding: 28px;
+}
+
+.arena-card {
+  position: relative;   /* ensure ℹ button anchors to this card */
+}
+
+#selection-stage {
+  position: relative;
 }
 
 .arena-card,
@@ -646,9 +661,99 @@ button {
 }
 
 .status-prompt {
-  margin: 0 0 20px;
+  margin: 0 0 12px;
   color: var(--muted);
   text-align: center;
+}
+
+.rules-help {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+}
+
+.rules-help summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  list-style: none;          /* Firefox */
+  user-select: none;
+  transition: color 160ms ease, border-color 160ms ease, background 160ms ease,
+              box-shadow 160ms ease;
+}
+
+/* Hide the browser's disclosure triangle — all browsers */
+.rules-help summary::marker,
+.rules-help summary::-webkit-details-marker {
+  display: none;
+  content: '';
+}
+
+.rules-help summary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 2px 8px rgba(99,102,241,0.15);
+}
+
+.rules-help[open] summary {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.quick-rules {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(270px, calc(100vw - 48px));
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(17 24 39 / 10%);
+  text-align: left;
+}
+
+.quick-rules h3 {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.quick-rules ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quick-rules li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.rule-outcome {
+  color: var(--muted);
 }
 
 .move-grid {
@@ -662,7 +767,8 @@ button {
   height: 112px;
   display: grid;
   place-items: center;
-  gap: 4px;
+  gap: 2px;
+  padding: 6px 4px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: #fff;
@@ -713,8 +819,8 @@ button {
 }
 
 .move-icon svg {
-  width: 88px;
-  height: 88px;
+  width: 68px;
+  height: 68px;
 }
 
 .reveal-card {
@@ -945,6 +1051,11 @@ button {
 
   .move-card {
     width: 78px;
+  }
+
+  .move-icon svg {
+    width: 62px;
+    height: 62px;
   }
 
   .reveal-moves {

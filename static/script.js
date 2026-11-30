@@ -109,6 +109,16 @@ function showView(mode) {
   elements.endGame.hidden = mode === "lobby";
 }
 
+function updateRoomUrl(id) {
+  const url = new URL(window.location.href);
+  if (id) {
+    url.searchParams.set("room", id);
+  } else {
+    url.searchParams.delete("room");
+  }
+  window.history.replaceState(window.history.state, "", url);
+}
+
 function stopPolling() {
   if (pollTimer) {
     clearInterval(pollTimer);
@@ -183,6 +193,7 @@ async function randomGame() {
       body: JSON.stringify({ user_id: userId })
     });
     roomId = data.room_id;
+    updateRoomUrl(roomId);
     if (data.status === "waiting") {
       enterWaitingRoom(data.room_id);
     } else {
@@ -199,6 +210,7 @@ async function randomGame() {
 
 function enterWaitingRoom(id) {
   roomId = id;
+  updateRoomUrl(id);
   elements.waitingRoomId.textContent = id;
   displayedRound = 1;
   showView("waiting");
@@ -221,6 +233,7 @@ async function pollRoom() {
 function applyRoomState(state) {
   lastRoomState = state;
   roomId = state.room_id;
+  updateRoomUrl(roomId);
 
   if (viewMode === "waiting" && state.status === "playing") {
     displayedRound = 1;
@@ -479,6 +492,7 @@ async function endGame() {
 
 function resetToLobby() {
   roomId = null;
+  updateRoomUrl(null);
   displayedRound = 1;
   lastRoomState = null;
   celebratedRoomId = null;
@@ -511,3 +525,30 @@ elements.moveGrid.addEventListener("click", (event) => {
   if (!button || button.disabled) return;
   submitMove(button.dataset.move);
 });
+
+async function restoreRoomFromUrl() {
+  const savedRoomId = new URLSearchParams(window.location.search).get("room");
+  if (!savedRoomId) return;
+
+  roomId = savedRoomId.trim().toUpperCase();
+  try {
+    const state = await api(
+      `/api/room/${encodeURIComponent(roomId)}?user_id=${encodeURIComponent(userId)}`
+    );
+    displayedRound = state.current_round;
+    revealing = false;
+    applyRoomState(state);
+    if (state.status !== "finished") {
+      startPolling();
+    }
+  } catch (error) {
+    resetToLobby();
+    setLobbyError(
+      error.message === "Room not found"
+        ? "This game is no longer available."
+        : "This browser tab is not a player in that game."
+    );
+  }
+}
+
+restoreRoomFromUrl();

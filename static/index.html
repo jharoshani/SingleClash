@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Single Clash</title>
-  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/style.css?v=4">
 </head>
 <body>
   <div class="ambient-shapes" aria-hidden="true">
@@ -90,6 +90,20 @@
             <span>Scissors</span>
           </button>
         </div>
+        <details class="rules-help">
+          <summary aria-label="Show quick rules" title="Quick Rules">
+            Rules
+          </summary>
+          <aside class="quick-rules" aria-label="Quick Rules">
+            <h3>Quick Rules</h3>
+            <ul>
+              <li><span>Rock + Paper</span><span class="rule-outcome">Paper wins</span></li>
+              <li><span>Paper + Scissors</span><span class="rule-outcome">Scissors wins</span></li>
+              <li><span>Scissors + Rock</span><span class="rule-outcome">Rock wins</span></li>
+              <li><span>Same choice</span><span class="rule-outcome">Draw</span></li>
+            </ul>
+          </aside>
+        </details>
       </div>
 
       <div id="reveal-stage" class="reveal-card card" hidden>
@@ -121,6 +135,6 @@
     </section>
   </main>
 
-  <script src="/static/script.js"></script>
+  <script src="/static/script.js?v=3"></script>
 </body>
 </html>
